@@ -1,0 +1,54 @@
+### Azure Functions - Pre-approval Meeting API テスト
+### func start でローカル起動後に使用してください
+
+@baseUrl = http://localhost:7071/api
+
+### ============================================================================
+### ヘルスチェック
+### ============================================================================
+
+# @name healthCheck
+GET {{baseUrl}}/health
+Content-Type: application/json
+
+### ============================================================================
+### オーケストレーション開始
+### ============================================================================
+
+# @name startOrchestration
+POST {{baseUrl}}/pre-approval/start
+Content-Type: application/json
+
+{
+    "proposal": "新しいAIチャットボットシステムの導入を提案します。このシステムにより、カスタマーサポートの応答時間を50%削減し、顧客満足度の向上が期待できます。"
+}
+
+### ============================================================================
+### オーケストレーション開始（提案なし）
+### ============================================================================
+
+# @name startOrchestrationEmpty
+POST {{baseUrl}}/pre-approval/start
+Content-Type: application/json
+
+{}
+
+### ============================================================================
+### オーケストレーションステータス確認
+### 注意: instance_id は startOrchestration のレスポンスから取得してください
+### ============================================================================
+
+@instanceId = 95056712fc954f54ba612757e0c76fb1
+
+# @name getStatus
+GET {{baseUrl}}/pre-approval/status/{{instanceId}}
+Content-Type: application/json
+
+### ============================================================================
+### 動的ステータス確認（startOrchestration の結果を使用）
+### VS Code REST Client 拡張機能で使用可能
+### ============================================================================
+
+# @name getStatusFromStart
+GET {{baseUrl}}/pre-approval/status/{{startOrchestration.response.body.$.id}}
+Content-Type: application/json

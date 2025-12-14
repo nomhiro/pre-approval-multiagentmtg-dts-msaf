@@ -1,0 +1,28 @@
+{
+  "version": "2.0",
+  "extensionBundle": {
+    "id": "Microsoft.Azure.Functions.ExtensionBundle.Preview",
+    "version": "[4.29.0, 5.0.0)"
+  },
+  "extensions": {
+    "durableTask": {
+      "hubName": "%TASKHUB_NAME%",
+      "storageProvider": {
+        "type": "azureManaged",
+        "connectionStringName": "DURABLE_TASK_SCHEDULER_CONNECTION_STRING"
+      },
+      "tracing": {
+        "distributedTracingEnabled": true,
+        "version": "V2"
+      }
+    }
+  },
+  "logging": {
+    "logLevel": {
+      "DurableTask.Core": "Warning",
+      "Function.pre_approval_orchestrator": "Information",
+      "Host.Triggers.DurableTask": "Information"
+    }
+  },
+  "functionTimeout": "00:10:00"
+}

@@ -1,0 +1,7 @@
+azure-functions
+azure-functions-durable>=1.2.4
+agent-framework
+agent-framework-azurefunctions
+azure-identity
+google-genai
+pydantic>=2.0
